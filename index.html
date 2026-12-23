@@ -40,7 +40,8 @@
 <tr><td><b>Profil fotoğrafı</b> (isteğe bağlı, 256 piksel)</td><td>Ailenizin sizi tanıması. Yalnızca aile üyeleriniz görebilir; istediğiniz an kaldırabilirsiniz.</td></tr>
 <tr><td><b>Kurtarma e-postası</b> (isteğe bağlı)</td><td>Telefon değişince hesabınıza tek kullanımlık kodla geri dönebilmeniz. Başka amaçla kullanılmaz, kimseye gösterilmez.</td></tr>
 <tr><td><b>Konum</b>: enlem/boylam, doğruluk, pil seviyesi, hareket ediyor/duruyor bilgisi</td><td>Aile haritasında yerinizi göstermek. Varsayılan olarak yalnızca <b>son konum</b> tutulur.</td></tr>
-<tr><td><b>İsteğe bağlı seyahat geçmişi</b></td><td>Varsayılan olarak kapalıdır. Açarsanız paylaştığınız konum örnekleri sunucuda saklanır. Yalnızca siz son 24 saati görebilirsiniz. Kapatmak geçmişi siler.</td></tr>
+<tr><td><b>İsteğe bağlı seyahat geçmişi</b></td><td>Varsayılan olarak kapalıdır. Açarsanız paylaştığınız konum örnekleri sunucuda saklanır. Yalnızca siz görebilirsiniz: son 24 saati, Famipin Pro ile "30 gün sakla"yı açtıysanız son 30 günü. Kapatmak geçmişi siler.</td></tr>
+<tr><td><b>Famipin Pro aboneliği</b> (satın alırsanız): ürün, bitiş tarihi, mağaza</td><td>Pro özelliklerini size ve ailenize açmak. Ödeme Google Play üzerinden yapılır; kart bilgilerinizi görmeyiz ve saklamayız.</td></tr>
 <tr><td><b>Aile sohbeti</b></td><td>Mesaj içeriği, gönderen, aile ve zaman sunucuda saklanır. Üyeler yalnızca kendi katılımlarından sonraki mesajları görür.</td></tr>
 <tr><td><b>QR daveti</b></td><td>Kamera izniyle davet kodu cihazınızda okunur. Kamera görüntüleri kaydedilmez veya sunucuya gönderilmez.</td></tr>
 <tr><td><b>Arka planda konum</b></td><td>Uygulama kapalıyken de ailenizin sizi görebilmesi. Android'de yaklaşık 5 dakikada bir okunur; telefon hareketsizse en fazla 15 dakikada bir gönderilir. iOS'ta yaklaşık 200 metrelik hareketlerde gönderilir. Ayarlar'dan "Konum paylaşımı" kapatılabilir.</td></tr>
@@ -63,6 +64,7 @@ Bir aileden ayrıldığınızda veya çıkarıldığınızda o ailenin üyeleri 
 <ul>
 <li><b>Supabase</b> (veritabanı ve sunucu): veriler <b>Almanya, Frankfurt</b> (AB) bölgesinde saklanır.</li>
 <li><b>Expo</b> push hizmeti ile <b>Google Firebase Cloud Messaging</b> / <b>Apple Push Notification</b>: yalnızca bildirimi iletmek için bildirim anahtarı, gönderenin görünen adı ve kısa bildirim metni.</li>
+<li><b>Google Play</b> ve <b>RevenueCat</b> (ABD): Pro ekranını açtığınızda ya da abone olduğunuzda hesap kimliğiniz, abonelik bilgisi ve cihazın teknik bilgileri (model, işletim sistemi, ülke, IP adresi) işlenir. Adınız ve konumunuz gönderilmez.</li>
 <li>Yakındaki yerler için Overpass hizmetine seçilen kategori ve yaklaşık arama alanı gönderilir.</li>
 <li>“Rotayı göster”e dokunduğunuzda, ulaşım türünü değiştirdiğinizde veya rotayı yenilediğinizde Valhalla hizmeti (test sürümünde FOSSGIS) başlangıç ve hedef koordinatlarını, ulaşım türünü ve ağ bağlantısı üzerinden IP adresinizi alır. Hedef bir aile üyesinin paylaştığı konum olabilir. İsim gönderilmez. Rota üzerinde kalan mesafe cihazda hesaplanır. Google Maps’i ayrıca açarsanız hedef koordinatları ve ulaşım türü Google’a iletilir.</li>
 <li><b>OpenStreetMap</b> harita karoları: harita gösterilirken cihazınızın IP adresi harita sunucusuna ulaşır (istenen harita parçaları görüntülediğiniz yaklaşık bölgeyi gösterir).</li>
@@ -71,7 +73,8 @@ Bir aileden ayrıldığınızda veya çıkarıldığınızda o ailenin üyeleri 
 
 <h2>5. Saklama süreleri</h2>
 <table>
-<tr><td>Seyahat geçmişi</td><td>24 saati geçen kayıtlar görünmez ve sonraki günlük temizlemede silinir.</td></tr>
+<tr><td>Seyahat geçmişi</td><td>24 saati ("30 gün sakla" açıksa 30 günü) geçen kayıtlar görünmez ve sonraki günlük temizlemede silinir.</td></tr>
+<tr><td>Abonelik bilgisi</td><td>abonelik sona erene ya da hesap silinene kadar</td></tr>
 <tr><td>Sohbet</td><td>Mesajlar 30 gün sonra gizlenir ve günlük temizlemede silinir. Aileden ayrıldığınızda mesajlarınız silinir.</td></tr>
 <tr><td>Son konum</td><td>30 gün güncellenmezse silinir</td></tr>
 <tr><td>Çaldırma / SOS kayıtları</td><td>7 gün</td></tr>
@@ -88,7 +91,8 @@ Bir aileden ayrıldığınızda veya çıkarıldığınızda o ailenin üyeleri 
 <h2 id="hesap-silme">6. Hesap ve veri silme</h2>
 <p>Uygulamada <b>Ayarlar → Hesabı sil</b> ile hesabınız ve size ait tüm veriler (konum, profil fotoğrafı, kurtarma e-postası, üyelikler, istekler,
 sohbet mesajlarınız, seyahat geçmişiniz, çaldırma kayıtları, bildirim anahtarları) sunucudan hemen silinir. Yöneticisi olduğunuz bir ailede başka üye varsa
-yöneticilik otomatik olarak başka bir üyeye geçer. Kurtarma e-postası eklemediyseniz uygulamayı kaldırdığınızda hesabınıza erişimi kaybedebilirsiniz. Uygulamayı kaldırmak sunucu verilerini silmez. </p>
+yöneticilik otomatik olarak başka bir üyeye geçer. Kurtarma e-postası eklemediyseniz uygulamayı kaldırdığınızda hesabınıza erişimi kaybedebilirsiniz. Uygulamayı kaldırmak sunucu verilerini silmez.
+Hesabı silmek Famipin Pro aboneliğini iptal etmez; aboneliği Google Play → Ödemeler ve abonelikler bölümünden iptal edin.</p>
 <p><b>Uygulama artık telefonunuzda yoksa:</b> hesabınıza Google veya e-posta bağladıysanız <a href="delete.html">hesap silme sayfasından</a>
 kendiniz silebilirsiniz. İkisini de bağlamadıysanız bir şey yapmanız gerekmez: 90 gün kullanılmayan hesaplar ve tüm verileri kendiliğinden silinir.</p>
 
@@ -122,7 +126,8 @@ davet kodları süreli ve deneme sayısı sınırlıdır.</p>
 <tr><td><b>Profile photo</b> (optional, 256 px)</td><td>So your family recognises you. Only your family members can see it; remove it any time.</td></tr>
 <tr><td><b>Recovery e-mail</b> (optional)</td><td>Lets you return to your account with a one-time code after changing phones. Not used for anything else, shown to no one.</td></tr>
 <tr><td><b>Location</b>: latitude/longitude, accuracy, battery level, moving/still</td><td>Showing you on your family's map. Only your <b>latest location</b> is kept by default.</td></tr>
-<tr><td><b>Optional travel history</b></td><td>Off by default. If enabled, samples of shared locations are saved on the server. Only you can view your last 24 hours. Turning it off deletes your history.</td></tr>
+<tr><td><b>Optional travel history</b></td><td>Off by default. If enabled, samples of shared locations are saved on the server. Only you can view it: the last 24 hours, or the last 30 days if you turned on "Keep for 30 days" with Famipin Pro. Turning it off deletes your history.</td></tr>
+<tr><td><b>Famipin Pro subscription</b> (if you buy it): product, end date, store</td><td>Unlocking Pro for you and your family. Google Play handles the payment; we never see or store your card details.</td></tr>
 <tr><td><b>Family chat</b></td><td>The server stores text, sender, circle and time. Members can only read messages sent after they joined.</td></tr>
 <tr><td><b>QR invitations</b></td><td>With permission the camera scans the invite on device. Camera frames are neither stored nor uploaded.</td></tr>
 <tr><td><b>Background location</b></td><td>So your family can see you while the app is closed. On Android it is read about every 5 minutes and sent at least every 15 minutes when the phone is still; on iOS after about 200 m of movement. You can turn "Location sharing" off in Settings.</td></tr>
@@ -146,6 +151,7 @@ no longer see your location.</p>
 <ul>
 <li><b>Supabase</b> (database and server): data is stored in <b>Frankfurt, Germany</b> (EU).</li>
 <li><b>Expo</b> push service with <b>Google Firebase Cloud Messaging</b> / <b>Apple Push Notification service</b>: only the push token, the sender's display name and a short notification text, to deliver the notification.</li>
+<li><b>Google Play</b> and <b>RevenueCat</b> (USA): when you open the Pro screen or subscribe, your account ID, subscription details and technical device information (model, operating system, country, IP address) are processed. Your name and location are not sent.</li>
 <li>Nearby searches send the selected category and an approximate search area to Overpass.</li>
 <li>When you choose Show route, change modes after requesting a route or recalculate, the Valhalla service (FOSSGIS in the test build) receives the start and destination coordinates, travel mode and your IP address. The destination may be a family member’s shared location. Names are omitted. Remaining distance is calculated on your device. Opening Google Maps separately sends the destination and mode to Google.</li>
 <li><b>OpenStreetMap</b> map tiles: when a map is shown, your device's IP address reaches the tile server (the requested tiles reveal the approximate area being viewed).</li>
@@ -154,7 +160,8 @@ no longer see your location.</p>
 
 <h2>5. Retention</h2>
 <table>
-<tr><td>Travel history</td><td>Hidden after 24 hours and deleted on the next daily cleanup.</td></tr>
+<tr><td>Travel history</td><td>Hidden after 24 hours (30 days if "Keep for 30 days" is on) and deleted on the next daily cleanup.</td></tr>
+<tr><td>Subscription details</td><td>until the subscription ends or you delete your account</td></tr>
 <tr><td>Chat</td><td>Hidden after 30 days and deleted on the next daily cleanup. Leaving a circle deletes your messages there.</td></tr>
 <tr><td>Latest location</td><td>deleted after 30 days without an update</td></tr>
 <tr><td>Ring / SOS records</td><td>7 days</td></tr>
@@ -171,7 +178,8 @@ no longer see your location.</p>
 <h2 id="delete-account">6. Deleting your account and data</h2>
 <p>In the app, <b>Settings → Delete account</b> immediately deletes your account and all data linked to it (location, profile photo, recovery e-mail,
 memberships, requests, messages you sent, travel history, ring records, push tokens) from the server. If you are the admin of a family with other
-members, the admin role passes to another member. Uninstalling the app does not delete your account. Without a recovery email, uninstalling can leave you unable to access it again.</p>
+members, the admin role passes to another member. Uninstalling the app does not delete your account. Without a recovery email, uninstalling can leave you unable to access it again.
+Deleting the account does not cancel a Famipin Pro subscription; cancel it in Google Play → Payments &amp; subscriptions.</p>
 <p><b>If you no longer have the app:</b> if you linked Google or an e-mail address, delete the account yourself on the
 <a href="delete.html">account deletion page</a>. If you linked neither, you do not need to do anything: accounts that are not used for 90 days are deleted automatically with all their data.</p>
 
