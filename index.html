@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kintra – Gizlilik Politikası / Privacy Policy</title>
+<title>Famipin – Gizlilik Politikası / Privacy Policy</title>
 <style>
   :root { --bg: #F4F6FA; --card: #FFFFFF; --text: #0F1E3D; --muted: #53647C; --primary: #174E94; --line: #EFE6DE; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0E1626; --card: #16213A; --text: #EEF2F8; --muted: #A9B3C5; --primary: #8DB6E8; --line: #26324D; } }
@@ -25,12 +25,12 @@
 <nav><a href="#tr">Türkçe</a><a href="#en">English</a></nav>
 
 <section id="tr" lang="tr">
-<h1>Kintra Gizlilik Politikası</h1>
-<p class="muted">Yürürlük tarihi: 21.12.2026</p>
+<h1>Famipin Gizlilik Politikası</h1>
+<p class="muted">Yürürlük tarihi: 23.12.2026</p>
 
 <h2>1. Veri sorumlusu</h2>
-<p>Kintra, iletişim: fatal3rrorr@gmail.com. Bu politika, Kintra aile konum uygulamasının (Android paket adı
-<code>com.kintra.familytracker</code>) hangi kişisel verileri neden işlediğini açıklar
+<p>Famipin, iletişim: fatal3rrorr@gmail.com. Bu politika, Famipin (eski adıyla Kintra) aile konum uygulamasının (Android paket adı
+<code>com.famipin.app</code>) hangi kişisel verileri neden işlediğini açıklar
 (6698 sayılı KVKK ve AB Genel Veri Koruma Tüzüğü, GDPR).</p>
 
 <h2>2. Hangi verileri işliyoruz</h2>
@@ -63,7 +63,8 @@ Bir aileden ayrıldığınızda veya çıkarıldığınızda o ailenin üyeleri 
 <ul>
 <li><b>Supabase</b> (veritabanı ve sunucu): veriler <b>Almanya, Frankfurt</b> (AB) bölgesinde saklanır.</li>
 <li><b>Expo</b> push hizmeti ile <b>Google Firebase Cloud Messaging</b> / <b>Apple Push Notification</b>: yalnızca bildirimi iletmek için bildirim anahtarı, gönderenin görünen adı ve kısa bildirim metni.</li>
-<li>Yakındaki yerleri açarsanız Google Haritalar’a yalnızca arama kategorisini göndeririz. Google kendi izinleriyle konumunuzu kullanabilir.</li>
+<li>Yakındaki yerler için Overpass hizmetine seçilen kategori ve yaklaşık arama alanı gönderilir.</li>
+<li>“Rotayı göster”e dokunduğunuzda, ulaşım türünü değiştirdiğinizde veya rotayı yenilediğinizde Valhalla hizmeti (test sürümünde FOSSGIS) başlangıç ve hedef koordinatlarını, ulaşım türünü ve ağ bağlantısı üzerinden IP adresinizi alır. Hedef bir aile üyesinin paylaştığı konum olabilir. İsim gönderilmez. Rota üzerinde kalan mesafe cihazda hesaplanır. Google Maps’i ayrıca açarsanız hedef koordinatları ve ulaşım türü Google’a iletilir.</li>
 <li><b>OpenStreetMap</b> harita karoları: harita gösterilirken cihazınızın IP adresi harita sunucusuna ulaşır (istenen harita parçaları görüntülediğiniz yaklaşık bölgeyi gösterir).</li>
 </ul>
 <p>Bu hizmetler kullanılırken yukarıda belirtilen veriler Türkiye dışında işlenebilir. Yurt dışı aktarımına ilişkin sorularınız için fatal3rrorr@gmail.com adresine yazabilirsiniz.</p>
@@ -81,20 +82,22 @@ Bir aileden ayrıldığınızda veya çıkarıldığınızda o ailenin üyeleri 
 <tr><td>Geliş/ayrılış kayıtları</td><td>7 gün; aileden ayrılınca hemen</td></tr>
 <tr><td>Profil fotoğrafı, kurtarma e-postası</td><td>siz kaldırana ya da hesabı silene kadar</td></tr>
 <tr><td>Yerler</td><td>ailenin ortak verisidir; kaldırılana ya da aile silinene kadar</td></tr>
-<tr><td>Hesap, ad, üyelikler</td><td>hesabı silene kadar</td></tr>
+<tr><td>Hesap, ad, üyelikler</td><td>hesabı silene kadar; Google veya e-posta bağlı değilse en geç 90 gün kullanılmadığında</td></tr>
 </table>
 
-<h2>6. Hesap ve veri silme</h2>
+<h2 id="hesap-silme">6. Hesap ve veri silme</h2>
 <p>Uygulamada <b>Ayarlar → Hesabı sil</b> ile hesabınız ve size ait tüm veriler (konum, profil fotoğrafı, kurtarma e-postası, üyelikler, istekler,
 sohbet mesajlarınız, seyahat geçmişiniz, çaldırma kayıtları, bildirim anahtarları) sunucudan hemen silinir. Yöneticisi olduğunuz bir ailede başka üye varsa
-yöneticilik otomatik olarak başka bir üyeye geçer. Kurtarma e-postası eklemediyseniz uygulamayı kaldırdığınızda hesabınıza erişimi kaybedebilirsiniz. Uygulamayı kaldırmak sunucu verilerini silmez. Sunucudaki verileri silmek için önce "Hesabı sil"i kullanın.</p>
+yöneticilik otomatik olarak başka bir üyeye geçer. Kurtarma e-postası eklemediyseniz uygulamayı kaldırdığınızda hesabınıza erişimi kaybedebilirsiniz. Uygulamayı kaldırmak sunucu verilerini silmez. </p>
+<p><b>Uygulama artık telefonunuzda yoksa:</b> hesabınıza Google veya e-posta bağladıysanız <a href="delete.html">hesap silme sayfasından</a>
+kendiniz silebilirsiniz. İkisini de bağlamadıysanız bir şey yapmanız gerekmez: 90 gün kullanılmayan hesaplar ve tüm verileri kendiliğinden silinir.</p>
 
 <h2>7. Haklarınız</h2>
 <p>KVKK md. 11 ve GDPR kapsamında verilerinize erişme, düzeltme, silme, işlemeyi kısıtlama ve itiraz haklarınız vardır.
 Talepleriniz için: fatal3rrorr@gmail.com. Kişisel Verileri Koruma Kurumu'na şikâyette bulunabilirsiniz.</p>
 
 <h2>8. Çocuklar</h2>
-<p>Kintra aileler içindir. Çocuklar uygulamayı ebeveyn veya vasilerinin bilgisi ve gözetimiyle kullanmalıdır.</p>
+<p>Famipin aileler içindir. Çocuklar uygulamayı ebeveyn veya vasilerinin bilgisi ve gözetimiyle kullanmalıdır.</p>
 
 <h2>9. Güvenlik</h2>
 <p>Tüm bağlantılar şifrelidir (HTTPS/TLS). Davet kodları ve cihaz anahtarları yalnızca özet (hash) olarak saklanır;
@@ -105,12 +108,12 @@ davet kodları süreli ve deneme sayısı sınırlıdır.</p>
 </section>
 
 <section id="en" lang="en">
-<h1>Kintra Privacy Policy</h1>
-<p class="muted">Effective date: 2026-12-21</p>
+<h1>Famipin Privacy Policy</h1>
+<p class="muted">Effective date: 2026-12-23</p>
 
 <h2>1. Controller</h2>
-<p>Kintra, contact: fatal3rrorr@gmail.com. This policy explains which personal data the Kintra family location app
-(Android package <code>com.kintra.familytracker</code>) processes and why (Turkish KVKK and EU GDPR).</p>
+<p>Famipin, contact: fatal3rrorr@gmail.com. This policy explains which personal data the Famipin (formerly Kintra) family location app
+(Android package <code>com.famipin.app</code>) processes and why (Turkish KVKK and EU GDPR).</p>
 
 <h2>2. Data we process</h2>
 <table>
@@ -143,7 +146,8 @@ no longer see your location.</p>
 <ul>
 <li><b>Supabase</b> (database and server): data is stored in <b>Frankfurt, Germany</b> (EU).</li>
 <li><b>Expo</b> push service with <b>Google Firebase Cloud Messaging</b> / <b>Apple Push Notification service</b>: only the push token, the sender's display name and a short notification text, to deliver the notification.</li>
-<li>Nearby searches open Google Maps with only the category. Google may use your location under its own permissions.</li>
+<li>Nearby searches send the selected category and an approximate search area to Overpass.</li>
+<li>When you choose Show route, change modes after requesting a route or recalculate, the Valhalla service (FOSSGIS in the test build) receives the start and destination coordinates, travel mode and your IP address. The destination may be a family member’s shared location. Names are omitted. Remaining distance is calculated on your device. Opening Google Maps separately sends the destination and mode to Google.</li>
 <li><b>OpenStreetMap</b> map tiles: when a map is shown, your device's IP address reaches the tile server (the requested tiles reveal the approximate area being viewed).</li>
 </ul>
 <p>These providers may process the data described above outside Türkiye. For questions about international transfers, contact fatal3rrorr@gmail.com.</p>
@@ -161,13 +165,15 @@ no longer see your location.</p>
 <tr><td>Arrive/leave records</td><td>7 days; immediately when you leave the family</td></tr>
 <tr><td>Profile photo, recovery e-mail</td><td>until you remove them or delete your account</td></tr>
 <tr><td>Places</td><td>shared family data; until removed or the family is deleted</td></tr>
-<tr><td>Account, name, memberships</td><td>until you delete your account</td></tr>
+<tr><td>Account, name, memberships</td><td>until you delete your account; without a linked Google account or e-mail, at the latest after 90 days without use</td></tr>
 </table>
 
-<h2>6. Deleting your account and data</h2>
+<h2 id="delete-account">6. Deleting your account and data</h2>
 <p>In the app, <b>Settings → Delete account</b> immediately deletes your account and all data linked to it (location, profile photo, recovery e-mail,
 memberships, requests, messages you sent, travel history, ring records, push tokens) from the server. If you are the admin of a family with other
 members, the admin role passes to another member. Uninstalling the app does not delete your account. Without a recovery email, uninstalling can leave you unable to access it again.</p>
+<p><b>If you no longer have the app:</b> if you linked Google or an e-mail address, delete the account yourself on the
+<a href="delete.html">account deletion page</a>. If you linked neither, you do not need to do anything: accounts that are not used for 90 days are deleted automatically with all their data.</p>
 
 <h2>7. Your rights</h2>
 <p>Under KVKK Art. 11 and the GDPR you may access, correct, delete, restrict or object to the processing of your
@@ -175,7 +181,7 @@ data. Requests: fatal3rrorr@gmail.com. You may also complain to the Turkish Pers
 supervisory authority.</p>
 
 <h2>8. Children</h2>
-<p>Kintra is made for families. Children should use it with the knowledge and supervision of a parent or guardian.</p>
+<p>Famipin is made for families. Children should use it with the knowledge and supervision of a parent or guardian.</p>
 
 <h2>9. Security</h2>
 <p>All connections are encrypted (HTTPS/TLS). Invite codes and device keys are stored only as hashes; invite codes

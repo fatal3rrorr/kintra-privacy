@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://ivvuzmuvzftfltbwbdlf.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Famipin – Delete your account</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #8ADAFF; color: #071437; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 560px; margin: 0 auto; padding: 24px 16px 56px; }
+  header { display: flex; justify-content: space-between; align-items: center; }
+  header b { font-size: 20px; }
+  h1 { font-size: 36px; line-height: 1.08; letter-spacing: -.03em; margin: 24px 0 10px; }
+  .card { background: #fff; border-radius: 26px; padding: 22px; margin-top: 18px; }
+  .card.note { background: #FFEDB0; }
+  h2 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; } p:last-child { margin: 0; }
+  button { font: inherit; font-weight: 700; line-height: 1.2; min-height: 54px; width: 100%; padding: 12px 20px; border: 0; border-radius: 99px; background: #071437; color: #fff; cursor: pointer; }
+  button.plain { background: none; color: #071437; text-decoration: underline; min-height: 44px; }
+  button.danger { background: #C8102E; } button:disabled { opacity: .45; cursor: default; }
+  header button { width: auto; min-height: 44px; font-size: 15px; background: #ffffffb3; color: #071437; }
+  input[type=email], input[type=text] { font: inherit; width: 100%; min-height: 52px; border: 2px solid #C9D2E6; border-radius: 16px; padding: 0 16px; margin: 0 0 12px; color: #071437; background: #fff; }
+  label.tick { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; font-weight: 600; cursor: pointer; }
+  label.tick input { width: 24px; height: 24px; margin: 1px 0 0; flex: none; accent-color: #C8102E; }
+  #msg { background: #FFD3E4; font-weight: 600; }
+  a { color: inherit; } :focus-visible { outline: 3px solid #7448E8; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<header><b>Famipin</b><button id="lang" type="button"></button></header>
+<h1 data-t="title"></h1>
+<p data-t="lead"></p>
+<div id="msg" class="card" role="alert" hidden></div>
+
+<section id="find" class="card">
+  <h2 data-t="findTitle"></h2>
+  <p data-t="findBody"></p>
+  <button id="google" type="button" data-t="google"></button>
+  <button id="showMail" type="button" class="plain" data-t="useMail"></button>
+  <form id="mailForm" hidden>
+    <label for="email" data-t="mail"></label>
+    <input id="email" type="email" autocomplete="email" required>
+    <div id="codeBox" hidden><label for="code" data-t="code"></label><input id="code" type="text" inputmode="numeric" autocomplete="one-time-code"></div>
+    <button id="mailGo" type="submit" data-t="sendCode"></button>
+  </form>
+</section>
+
+<section id="confirm" class="card" hidden>
+  <h2 data-t="foundTitle"></h2>
+  <p><b id="who"></b></p>
+  <p data-t="what"></p>
+  <label class="tick"><input id="sure" type="checkbox"><span data-t="sure"></span></label>
+  <button id="del" type="button" class="danger" disabled data-t="del"></button>
+  <button id="cancel" type="button" class="plain" data-t="cancel"></button>
+</section>
+
+<section id="done" class="card" hidden><h2 data-t="doneTitle"></h2><p data-t="doneBody"></p></section>
+
+<section class="card note"><h2 data-t="guestTitle"></h2><p data-t="guestBody"></p></section>
+<p style="margin-top:18px"><a href="./" data-t="privacy"></a></p>
+</main>
+<script src="supabase-2.120.0.js"></script>
+<script>
+{
+const T = {
+  en: { title: 'Delete your Famipin account', lead: 'You do not need the app for this. If you still have it, you can also use Settings → Delete account.',
+    findTitle: 'Find your account', findBody: 'Use the Google account you linked in Famipin.', google: 'Continue with Google', useMail: 'I linked an e-mail address',
+    mail: 'Your e-mail address', code: 'Code from the e-mail', sendCode: 'Send me a code', checkCode: 'Continue',
+    foundTitle: 'We found your account', what: 'Your account, name, photo, location, family memberships, chat messages, places history and notification keys are deleted right away. This cannot be undone. If you manage a family, another member becomes its admin.',
+    sure: 'I want to delete my account permanently', del: 'Delete my account', cancel: 'Cancel',
+    doneTitle: 'Your account is deleted', doneBody: 'Your data has been removed from our server. You can close this page.',
+    guestTitle: 'No Google account or e-mail linked?', guestBody: 'You do not need to do anything. If Famipin is not used for 90 days, the account and all its data are deleted automatically. Your last location is deleted after 30 days.',
+    privacy: 'Privacy policy', other: 'Türkçe',
+    notFound: 'There is no Famipin account linked to this Google account or e-mail. Try another one.', failed: 'That did not work. Check your connection and try again.', badCode: 'The code is wrong or has expired.', deleteFailed: 'The account could not be deleted completely. Please try again.' },
+  tr: { title: 'Famipin hesabını sil', lead: 'Bunun için uygulamaya gerek yok. Uygulama telefonundaysa Ayarlar → Hesabı sil ile de yapabilirsin.',
+    findTitle: 'Hesabını bul', findBody: 'Famipin’e bağladığın Google hesabını kullan.', google: 'Google ile devam et', useMail: 'E-posta adresi bağlamıştım',
+    mail: 'E-posta adresin', code: 'E-postadaki kod', sendCode: 'Bana kod gönder', checkCode: 'Devam et',
+    foundTitle: 'Hesabını bulduk', what: 'Hesabın, adın, fotoğrafın, konumun, aile üyeliklerin, sohbet mesajların, yer geçmişin ve bildirim anahtarların hemen silinir. Geri alınamaz. Aile yöneticisiysen yöneticilik başka bir üyeye geçer.',
+    sure: 'Hesabımı kalıcı olarak silmek istiyorum', del: 'Hesabımı sil', cancel: 'Vazgeç',
+    doneTitle: 'Hesabın silindi', doneBody: 'Verilerin sunucumuzdan kaldırıldı. Bu sayfayı kapatabilirsin.',
+    guestTitle: 'Google veya e-posta bağlamadın mı?', guestBody: 'Bir şey yapmana gerek yok. Famipin 90 gün kullanılmazsa hesap ve tüm verileri kendiliğinden silinir. Son konumun 30 gün sonra silinir.',
+    privacy: 'Gizlilik politikası', other: 'English',
+    notFound: 'Bu Google hesabına veya e-postaya bağlı bir Famipin hesabı yok. Başka birini dene.', failed: 'Olmadı. Bağlantını kontrol edip tekrar dene.', badCode: 'Kod yanlış ya da süresi dolmuş.', deleteFailed: 'Hesap tam olarak silinemedi. Lütfen tekrar dene.' },
+};
+const $ = id => document.getElementById(id);
+const URL_ = 'https://ivvuzmuvzftfltbwbdlf.supabase.co', KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2dnV6bXV2emZ0Zmx0YndiZGxmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1ODcxMDksImV4cCI6MjExMDE2MzEwOX0.E5CAwSqDf1LMhOiyelM-VPrLd-zsVCDLkb1pIRYKwQs';
+let lang = (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en', codeSent = false, shown = '';
+const say = key => { shown = key; $('msg').hidden = !key; $('msg').textContent = key ? T[lang][key] : ''; };
+const draw = () => {
+  document.documentElement.lang = lang;
+  document.title = 'Famipin – ' + T[lang].title;
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = T[lang][e.dataset.t];
+  $('lang').textContent = T[lang].other;
+  $('mailGo').textContent = T[lang][codeSent ? 'checkCode' : 'sendCode'];
+  say(shown);
+};
+const view = id => { for (const s of ['find', 'confirm', 'done']) $(s).hidden = s !== id; };
+const busy = async (button, work) => { button.disabled = true; say(''); try { await work(); } catch { say('failed'); } button.disabled = false; };
+$('lang').onclick = () => { lang = lang === 'tr' ? 'en' : 'tr'; draw(); };
+draw();
+
+// the session lives in this tab only and is dropped after the deletion or on cancel
+const sb = supabase.createClient(URL_, KEY, { auth: { flowType: 'pkce', storage: sessionStorage, autoRefreshToken: false, detectSessionInUrl: false } });
+const found = user => { $('who').textContent = user.email || ''; $('sure').checked = false; $('del').disabled = true; view('confirm'); };
+const reset = async () => { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); view('find'); };
+
+$('google').onclick = () => busy($('google'), async () => {
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+  if (error) say('failed');
+});
+$('showMail').onclick = () => { $('mailForm').hidden = false; $('showMail').hidden = true; $('email').focus(); };
+$('email').oninput = () => { codeSent = false; $('codeBox').hidden = true; draw(); };
+$('mailForm').onsubmit = ev => { ev.preventDefault(); busy($('mailGo'), async () => {
+  const email = $('email').value.trim().toLowerCase();
+  if (!codeSent) {
+    const { error } = await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    if (error) return say(error.status === 422 || error.code === 'otp_disabled' ? 'notFound' : 'failed');
+    codeSent = true; $('codeBox').hidden = false; draw(); $('code').focus();
+  } else {
+    const { data, error } = await sb.auth.verifyOtp({ email, token: $('code').value.trim(), type: 'email' });
+    if (error || !data.user) return say('badCode');
+    found(data.user);
+  }
+}); };
+$('sure').onchange = () => { $('del').disabled = !$('sure').checked; };
+$('cancel').onclick = () => { say(''); reset(); };
+$('del').onclick = async () => {
+  $('del').disabled = $('cancel').disabled = true; say('');
+  const { data, error } = await sb.functions.invoke('delete-account', { body: {} }).catch(error => ({ error }));
+  $('cancel').disabled = false;
+  if (error || !data?.ok) { $('del').disabled = !$('sure').checked; return say('deleteFailed'); }
+  await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+  view('done');
+};
+(async () => {
+  const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+  const code = q.get('code'), failed = q.get('error') || h.get('error');
+  if (code || failed) history.replaceState(null, '', location.pathname); // no codes left in the address bar or history
+  if (failed) return say(failed === 'access_denied' && !/recovery|hook|not allowed/i.test(q.get('error_description') || h.get('error_description') || '') ? '' : 'notFound');
+  if (!code) return;
+  const { data, error } = await sb.auth.exchangeCodeForSession(code);
+  if (error || !data.user) return say('failed');
+  found(data.user);
+})().catch(() => say('failed'));
+}
+</script>
+</body>
+</html>
